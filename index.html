@@ -611,7 +611,7 @@ const closeFront = () => { const w = frontmost(); if (w) close(w.dataset.id); };
 // separator with when() is left out of the menu whenever when() is false.
 const MENUS = [
   { title: SITE.name, className: "me", items: [
-    { label: "Read Me", act: () => open("readme") },
+    { label: "Read Me", act: () => openWindow("readme") },
     { label: "Resume", href: resume.href },
     sep,
     ...SITE.contact.map(l => ({ label: l.menu || l.label, href: l.href })),
@@ -619,13 +619,13 @@ const MENUS = [
     ...SITE.links.filter(l => l.menu !== false).map(l => ({ label: l.menu || l.label, href: l.href })),
   ] },
   { title: "Projects", items: [
-    ...PROJECTS.map(p => ({ label: p.name, act: () => open(p.id) })),
+    ...PROJECTS.map(p => ({ label: p.name, act: () => openWindow(p.id) })),
     { sep: true, when: () => windows.size },
     { label: "Close Window", key: "Esc", act: closeFront, when: () => windows.size },
   ] },
   { title: "Desktop", items: [
     { label: "Next Picture", act: () => nextPicture() },
-    { label: "About This Picture…", act: () => open("picture") },
+    { label: "About This Picture…", act: () => openWindow("picture") },
   ] },
 ];
 const menuList = attrs(el("ul", { className: "menus" }), { role: "menubar", "aria-label": "Menus" });
@@ -842,7 +842,7 @@ function iconArt(item) {
 }
 
 /* Icons */
-const activate = (item, b) => item.href ? window.open(item.href, "_blank", "noopener") : open(item.id, b);
+const activate = (item, b) => item.href ? window.open(item.href, "_blank", "noopener") : openWindow(item.id, b);
 for (const item of [readme, resume, ...PROJECTS]) {
   const b = el("button", { className: "icon", type: "button", title: item.name }, [iconArt(item), el("span", { className: "label", textContent: item.label || item.name })]);
   b.dataset.id = item.id;
@@ -1190,7 +1190,7 @@ function content(item) {
         el("span", { className: "year", textContent: p.year }),
         el("span", { className: "blurb", textContent: p.blurb }),
       ]);
-      b.addEventListener("click", () => open(p.id, b));
+      b.addEventListener("click", () => openWindow(p.id, b));
       return el("li", {}, b);
     })));
   }
@@ -1199,7 +1199,7 @@ function content(item) {
   if (item.images) {
     const b = el("button", { className: "composite", type: "button" }, item.images.map(i => el("img", { src: i.thumb, alt: i.alt })));
     b.setAttribute("aria-label", "Open " + item.name + " images");
-    b.addEventListener("click", () => open(item.id + "-images", b));
+    b.addEventListener("click", () => openWindow(item.id + "-images", b));
     c.append(b);
   }
   if (item.pictures) c.append(el("div", { className: "pictures" }, item.pictures.map(i => el("figure", {}, [el("img", { src: i.src, alt: i.alt }), el("figcaption", { textContent: i.alt })]))));
@@ -1232,12 +1232,12 @@ function front(w) {
   name(w);
 }
 // entry is the history entry the window belongs to, when that entry exists already.
-function open(id, opener, entry) {
+function openWindow(id, opener, entry) {
   const item = byId.get(id);
   if (!item) return;
   const icon = icons.get(id);
   if (icon) select(id);
-  if (item.parent && !windows.has(item.parent)) open(item.parent, null, entry);
+  if (item.parent && !windows.has(item.parent)) openWindow(item.parent, null, entry);
   if (windows.has(id)) { const w = windows.get(id); front(w); w.body.focus(); return; }
   if (entry === undefined) { history.pushState({ n: ++here, id }, ""); entry = here; }
 
@@ -1398,7 +1398,7 @@ addEventListener("popstate", () => {
     const id = location.hash.slice(1);
     // An entry that opens no window shares the number of the one before, so Back skips it.
     history.replaceState({ n: byId.has(id) && !windows.has(id) ? ++here : here, id }, "");
-    open(id, null, here);
+    openWindow(id, null, here);
   } else if (s.n < here) {   // Back closes the windows opened after this entry; if there are none, it goes back again
     here = s.n;
     const newer = [...windows.values()].filter(w => w.entry > s.n);
@@ -1406,7 +1406,7 @@ addEventListener("popstate", () => {
     if (!newer.length) return history.back();
   } else if (s.n > here) {   // Forward
     here = s.n;
-    open(s.id, null, here);
+    openWindow(s.id, null, here);
   }
   name(frontmost());
 });
@@ -1660,7 +1660,7 @@ document.addEventListener("keydown", e => {
     to = sel ? nearest(sel, e.key) || sel : icons.get("readme");
   } else if (e.key === "Enter" && sel && document.activeElement === document.body) {
     e.preventDefault();
-    return open(sel.dataset.id, sel);
+    return openWindow(sel.dataset.id, sel);
   } else return;
   e.preventDefault();
   select(to.dataset.id);
@@ -1685,8 +1685,8 @@ function nearest(from, key) {
 const start = location.hash.slice(1);
 if (history.state) here = history.state.n;
 else history.replaceState({ n: 0, id: start || "readme" }, "");
-open("readme", null, 0);
-open(start, null, here);
+openWindow("readme", null, 0);
+openWindow(start, null, here);
 </script>
 </body>
 </html>

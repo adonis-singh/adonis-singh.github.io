@@ -188,6 +188,7 @@ window.PROJECTS = [
     blurb: "A 2004 GameCube prototype, rebuilt byte for byte.",
     body: [
       "A full decompilation of a Resident Evil 4 prototype for GameCube, dated November 25, 2004. Its discs came with symbol files that name every function. The result is 570,000 lines of C and C++ that, built with the compilers Capcom used, produce the original game files byte for byte.",
+      "[Nightjar](https://github.com/st4rwhx/Resident-Evil-4-Native-Port), an independent native port by st4rwhx, uses this decompilation as its foundation.",
     ],
     label: "RE4 decomp",
     icon: "media/icons/re4.png",

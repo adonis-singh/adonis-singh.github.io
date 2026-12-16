@@ -160,26 +160,31 @@ window.PROJECTS = [
     year: 2026,
     blurb: "Spider-Man 2's web swinging in GTA V.",
     body: [
-      "I'm porting the movement and combat code from Marvel's Spider-Man 2 on PC into a GTA V script that plays as Trevor, and checking it frame by frame against the real game. The plan is to make it a standalone game that runs off your own copies of both.",
+      "A port of the movement, combat, camera, animations, web wings, and audio from Marvel's Spider-Man 2 on PC into a GTA V Enhanced script that plays as Trevor, checked frame by frame against the real game.",
+      "The Linux beta (Proton with a controller) is out now. It builds all of its tuning, animations, and collision data locally from your own copies of both games.",
     ],
     icon: "media/icons/trevorswing.png",
     info: [
       ["Language", "C++"],
+      ["Runs on", "Linux (Proton + controller)"],
       ["Made with", "Claude Opus 5.5 and some GPT-6.1 Sol"],
       ["Started", "September 30, 2026"],
-      ["Status", "In progress"],
-      ["Code", "Private"],
+      ["Released", "December 16, 2026 (Linux beta)"],
     ],
     tweets: [
       { date: "Oct 5, 2026", text: "First look, next to Spider-Man 2", href: "https://x.com/adonis_singh/status/2107161788710019137" },
       { date: "Oct 7, 2026", text: "A longer cut, with sound", href: "https://x.com/adonis_singh/status/2107855701510860827" },
       { date: "Oct 11, 2026", text: "The combat overhaul", href: "https://x.com/adonis_singh/status/2109262601565991423" },
+      { date: "Dec 16, 2026", text: "Linux beta release", href: "https://x.com/adonis_singh/status/2133005884703805685" },
     ],
     thumb: "media/trevorswing.jpg",
     video: "media/trevorswing.mp4",
     // The clip was cut at 24 fps and exported at 30, which repeated every fifth frame; it is re-encoded at 24.
     frames: { rate: 24, count: 300 },
-    links: [],
+    links: [
+      { label: "Code", href: "https://github.com/adonis-singh/trevorswing" },
+      { label: "Linux beta", href: "https://github.com/adonis-singh/trevorswing/releases/tag/v0.1.0-linux-beta" },
+    ],
   },
   {
     id: "re4",

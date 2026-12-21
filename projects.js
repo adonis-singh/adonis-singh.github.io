@@ -11,7 +11,8 @@
 //   info    [label, value] rows for the Get Info panel
 //   tweets  [{ date, text, href }] links to tweets about the project
 //   thumb   poster frame for the video
-//   video   optional looping muted clip
+//   video   optional looping clip, muted on load
+//   sound   show a mute button for a clip with audio
 //   frames  optional { rate, count } of the video, as ffprobe gives them: adds step buttons, a frame counter,
 //           and the , . keys (and ← → while paused) for stepping one frame
 //   run     optional { src, caption }: a car's path from above, drawn tick by tick in real time.
@@ -123,6 +124,32 @@ window.SITE = {
 
 // Newest first: the Read Me, the desk, the Projects menu and the printed page list them in this order.
 window.PROJECTS = [
+  {
+    id: "mapgen",
+    name: "Mapgen",
+    year: 2026,
+    blurb: "Turn a song into a rhythm game you play with four keys.",
+    body: [
+      "I trained Mapgen on 72,240 charts from Etterna, osu!mania and Quaver. For a new song, it works out when to press and release each of four keys. You can set the difficulty and redo a few bars if they feel awkward.",
+      "Here's my browser player running Mapgen's 847-note chart for Grieg's “In the Hall of the Mountain King.”",
+    ],
+    icon: "media/icons/mapgen.png",
+    info: [
+      ["Language", "Python and TypeScript"],
+      ["Exports", "Quaver, osu!mania and StepMania"],
+      ["Started", "July 2026"],
+      ["Released", "December 16, 2026"],
+    ],
+    tweets: [],
+    // Map Preview in the bundled player. The Czech National Symphony Orchestra recorded the piece for Musopen.
+    thumb: "media/mapgen.jpg",
+    video: "media/mapgen.mp4",
+    sound: true,
+    links: [
+      { label: "Code", href: "https://github.com/adonis-singh/mapgen-4k" },
+      { label: "Model weights", href: "https://huggingface.co/xdLawless/mapgen" },
+    ],
+  },
   {
     id: "mcbench-lite",
     name: "mcbench-lite",
